@@ -62,3 +62,44 @@ returned empty content (reasoning model), so F(q) was always empty and no KG slo
 
 Full arm set ×3 on test2 (+ KG arms on the main test-175 to confirm no regression) with
 McNemar/Holm + paired bootstrap on the NEW−OLD and NEW−hybrid contrasts; τ tuned on dev-80.
+
+---
+
+## E4 — full arm set on test2, 3 rounds (mean ± SD; judge Gemma, correct = score ≥ 4)
+
+| arm | overall | multi_hop (16) |
+|-----|--------:|---------------:|
+| closed | 0.000±0.000 | 0.000 |
+| keyword | 0.313±0.038 | 0.208 |
+| dense | 0.280±0.033 | 0.229 |
+| pi | 0.240±0.028 | 0.208 |
+| hybrid *(baseline)* | 0.353±0.025 | 0.333 |
+| hybrid+pi | 0.367±0.025 | 0.333 |
+| **hybrid+kg** | **0.400±0.059** | **0.479** |
+| pi+kg | 0.340±0.028 | 0.354 |
+| hybrid+pi+kg *(A4B, fact-guided)* | 0.333±0.041 | 0.292 |
+| ORACLE *(ceiling)* | 0.667±0.025 | 0.750 |
+
+### Contrasts (item = majority-correct ≥2/3; paired bootstrap 10k + McNemar exact)
+
+| contrast | scope | Δ | 95% CI | McNemar p |
+|----------|-------|--:|:------:|:---------:|
+| hybrid+kg − hybrid | multi_hop | +0.188 | [−0.062, +0.438] | 0.375 |
+| hybrid+kg − A4B (B+C) | multi_hop | +0.188 | [−0.062, +0.438] | 0.375 |
+| A4B − hybrid | multi_hop | 0.000 | [−0.188, +0.188] | 1.000 |
+| A4B(new graph) − A4B(rule) | overall | +0.080 | [−0.020, +0.200] | 0.289 |
+
+### E4 findings (honest)
+
+1. **`hybrid+kg` (B only) is the best real arm** (multi_hop 0.479 vs hybrid 0.333, Δ+0.188 point
+   estimate) — the court-weighted graph helps.
+2. **Fact-guided traversal (C) is a negative result** — `hybrid+pi+kg` (A4B, B+C) scores multi_hop
+   0.292, *below* `hybrid+kg` and *equal to* the hybrid baseline (Δ=0.000). The single fact-filtered
+   reserved slot + the non-deterministic fact extractor add noise, not value; plain weighted-KG
+   expansion on a hybrid base is better.
+3. **Underpowered: nothing is significant at test2's size** (n=16 multi_hop; all CIs straddle 0,
+   McNemar p>0.2). The robust evidence for B stays at the structural/retrieval level (95.7% spam
+   pruned; Sup@5 doubled). A larger test (main test-175, or an expanded test2) is needed for power.
+
+**Recommendation for the paper:** lead with `hybrid+kg` as the system (court-weighted graph is the
+contribution); report fact-guided traversal as a tried-and-rejected ablation, not the headline.
