@@ -200,3 +200,37 @@ always-reserve (0.808 vs 0.821, ns) — a dev/test gap, reported both ways, not 
 significantly beats the baseline on multi-hop; it is statistically tied with the simpler hybrid+kg.
 The contribution is the court-weighted graph (makes both significant); fact-guided traversal is the
 one rejected component. Phase-1's hybrid+pi+kg architecture stands.
+
+---
+
+## E4e — COMPLETE 10-arm table, main test-175 (3 rounds; Gemma judge)
+
+overall = mean±SD; multi_hop = majority-correct (n=151, multi_hop=31).
+
+| arm | overall | multi_hop |
+|-----|--------:|----------:|
+| closed *(floor)* | 0.002±0.003 | 0.000 |
+| keyword/BM25 | 0.565±0.006 | 0.355 |
+| dense | 0.720±0.006 | 0.355 |
+| pi (PageIndex) | 0.411±0.016 | 0.387 |
+| hybrid *(baseline)* | 0.786±0.003 | 0.419 |
+| hybrid+pi | 0.773±0.006 | 0.484 |
+| **hybrid+kg** | **0.819±0.014** | **0.645** |
+| pi+kg | 0.459±0.014 | 0.516 |
+| hybrid+pi+kg *(fact-guided)* | 0.795±0.005 | 0.516 |
+| ORACLE *(ceiling)* | 0.932±0.014 | 0.935 |
+
+### Court-weighting vs rule graph — same judge, apples-to-apples (closes the Phase-1 question)
+
+hybrid+kg under the NEW weighted graph vs the OLD rule graph (both Gemma judge, main test-175):
+
+| scope | new | old | Δ | 95% CI |
+|-------|----:|----:|--:|:------:|
+| overall | 0.841 | 0.795 | +0.046 | [+0.000, +0.093] |
+| **multi_hop** | **0.645** | **0.419** | **+0.226** | **[+0.065, +0.419] (excludes 0)** |
+
+This is the clean proof that the improvement is the **court-weighted graph**, not the judge change
+(DeepSeek→Gemma): on the same benchmark and judge, weighting lifts hybrid+kg's multi-hop from
+0.419→0.645. Reading: hybrid+kg is the best real arm; fact-guided A4B trails it; PageIndex as a
+*base* is weak (pi 0.411, pi+kg 0.459 overall) — it only helps as an additive signal (hybrid+pi
+multi_hop 0.484 vs hybrid 0.419). Do NOT compare raw numbers to the Phase-1 DeepSeek-judge table.
