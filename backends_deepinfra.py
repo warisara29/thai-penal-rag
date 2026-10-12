@@ -202,12 +202,16 @@ class DeepInfraFactExtractor:
         import time
         from caselaw.facts import FACT_SYSTEM, build_fact_user_prompt, parse_fact_categories
         t0 = time.time()
-        try:  # /no_think: Qwen emits the JSON, not a reasoning block
-            data, tokens = _chat_json(
-                [{"role": "system", "content": FACT_SYSTEM + " /no_think"},
-                 {"role": "user", "content": build_fact_user_prompt(question)}],
-                400, GEN_MODEL)
-            cats = parse_fact_categories(data)
+        # Use _chat (not _chat_json): Qwen is a reasoning model and _chat disables thinking
+        # (enable_thinking=False + /no_think + strip), whereas response_format=json_object left
+        # the content empty here. We parse the JSON object out of the plain-text reply.
+        try:
+            text, tokens = _chat(
+                [{"role": "system", "content": FACT_SYSTEM},
+                 {"role": "user", "content": build_fact_user_prompt(question) + "\n\nตอบ JSON เท่านั้น"}],
+                400)
+            m = re.search(r"\{.*\}", text, re.DOTALL)
+            cats = parse_fact_categories(json.loads(m.group()) if m else {})
             return cats, {"fact_llm_calls": 1, "fact_tokens": tokens,
                           "fact_latency": round(time.time() - t0, 3), "fact_categories": cats}
         except Exception as e:
