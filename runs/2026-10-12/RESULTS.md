@@ -169,3 +169,34 @@ fact-guide) is **statistically tied** with hybrid+kg (0.821 vs 0.841, ns) and al
 So: PageIndex neither helps nor hurts on top of the court-weighted KG; **fact-guided traversal is
 the one rejected component.** Phase-1's hybrid+pi+kg remains a valid system; Phase-2's contribution
 is the court-weighted graph (makes the KG significant) + the finding that fact-guiding is not worth it.
+
+---
+
+## E4d — dev-tuned hybrid+pi+kg (no fact-guide) on test-175
+
+Tuned the reserved-slot adaptive gate `kg_tau` on dev-80 (picked τ=0.0: reserve the KG slot only
+when its candidate's rerank score ≥ the primary it would displace), then ran on test-175 ×3.
+
+| arm | overall | multi_hop |
+|-----|--------:|----------:|
+| hybrid | 0.775 | 0.419 |
+| hybrid+kg | 0.841 | 0.645 |
+| hybrid+pi+kg (always reserve) | 0.821 | 0.613 |
+| **hybrid+pi+kg (tuned τ=0)** | 0.808 | **0.645** |
+
+| contrast | scope | Δ | 95% CI | p |
+|----------|-------|--:|:------:|:-:|
+| tuned − hybrid | multi_hop | +0.226 | [+0.097, +0.387] | 0.016 **SIG** |
+| tuned − hybrid+kg | multi_hop | 0.000 | [−0.129, +0.129] | 1.000 |
+| tuned − hybrid+kg | overall | −0.033 | [−0.073, +0.007] | 0.227 |
+
+**Outcome:** tuning lifts hybrid+pi+kg's multi_hop 0.613→0.645 — tying hybrid+kg and now
+significantly beating the baseline (+0.226, p=0.016). It does NOT make hybrid+pi+kg strictly best:
+hybrid+kg and hybrid+pi+kg are statistically tied (overall Δ−0.033 ns, multi_hop 0.000). Integrity
+note: dev picked τ=0 on dev-overall, but on test τ=0 helped multi_hop while overall dipped vs
+always-reserve (0.808 vs 0.821, ns) — a dev/test gap, reported both ways, not cherry-picked.
+
+**Final paper line:** hybrid+pi+kg (no fact-guide, tuned) is a valid co-best system that
+significantly beats the baseline on multi-hop; it is statistically tied with the simpler hybrid+kg.
+The contribution is the court-weighted graph (makes both significant); fact-guided traversal is the
+one rejected component. Phase-1's hybrid+pi+kg architecture stands.
