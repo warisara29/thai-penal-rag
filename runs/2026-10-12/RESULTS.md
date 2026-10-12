@@ -140,3 +140,32 @@ NEW court-weighted graph + Gemma judge. Non-KG references on the main set carrie
 
 **Paper framing:** the contribution is the court-weighted provision graph (hybrid+kg). PageIndex +
 fact-guided traversal are reported as tried-and-rejected refinements, not the headline.
+
+---
+
+## E4c — PageIndex isolation (test-175, 3 rounds, majority-correct)
+
+Ran hybrid+pi+kg on the weighted graph with the reranker-gated reserved slot (NO fact-guide), to
+separate PageIndex's effect from the fact-guided traversal's.
+
+| arm | overall | multi_hop |
+|-----|--------:|----------:|
+| hybrid | 0.775 | 0.419 |
+| **hybrid+kg** | **0.841** | **0.645** |
+| hybrid+pi+kg (no fact-guide) | 0.821 | 0.613 |
+| hybrid+pi+kg (fact-guided) | 0.781 | 0.516 |
+
+| contrast | scope | Δ | 95% CI | verdict |
+|----------|-------|--:|:------:|:-------:|
+| PI+KG(nofact) − hybrid+kg | overall | −0.020 | [−0.073, +0.033] | ns (PageIndex adds nothing) |
+| PI+KG(nofact) − hybrid+kg | multi_hop | −0.032 | [−0.194, +0.129] | ns |
+| PI+KG(nofact) − hybrid | multi_hop | +0.194 | [+0.032, +0.355] | SIG |
+| fact-guided − no-fact | overall | −0.040 | [−0.099, +0.020] | ns but negative (C hurts) |
+| fact-guided − no-fact | multi_hop | −0.097 | [−0.290, +0.097] | ns but negative |
+
+**Resolution:** the fact-guided traversal (C), not PageIndex, was dragging A4B down — removing it
+lifts hybrid+pi+kg 0.781→0.821 / multi_hop 0.516→0.613. hybrid+pi+kg (done the Phase-1 way, no
+fact-guide) is **statistically tied** with hybrid+kg (0.821 vs 0.841, ns) and also beats baseline.
+So: PageIndex neither helps nor hurts on top of the court-weighted KG; **fact-guided traversal is
+the one rejected component.** Phase-1's hybrid+pi+kg remains a valid system; Phase-2's contribution
+is the court-weighted graph (makes the KG significant) + the finding that fact-guiding is not worth it.
