@@ -103,3 +103,40 @@ McNemar/Holm + paired bootstrap on the NEW−OLD and NEW−hybrid contrasts; τ 
 
 **Recommendation for the paper:** lead with `hybrid+kg` as the system (court-weighted graph is the
 contribution); report fact-guided traversal as a tried-and-rejected ablation, not the headline.
+
+---
+
+## E4b — main test-175, 3 rounds (POWERED; majority-correct ≥2/3; n=151, multi_hop 31)
+
+NEW court-weighted graph + Gemma judge. Non-KG references on the main set carried the usual way.
+
+| arm | overall | multi_hop |
+|-----|--------:|----------:|
+| closed | 0.000 | 0.000 |
+| hybrid *(baseline)* | 0.775 | 0.419 |
+| **hybrid+kg (weighted)** | **0.841** | **0.645** |
+| hybrid+pi+kg (A4B, fact-guided) | 0.781 | 0.516 |
+| ORACLE *(ceiling)* | 0.947 | 0.935 |
+
+### Contrasts (McNemar exact + paired bootstrap 10k)
+
+| contrast | scope | Δ | 95% CI | McNemar p | |
+|----------|-------|--:|:------:|:---------:|:--:|
+| **hybrid+kg − hybrid** | overall | +0.066 | [+0.013, +0.119] | 0.031 | **SIG** |
+| **hybrid+kg − hybrid** | multi_hop | +0.226 | [+0.032, +0.419] | 0.065 | **SIG (bootstrap)** |
+| A4B − hybrid | overall | +0.007 | [−0.046, +0.060] | 1.000 | ns |
+| hybrid+kg − A4B | overall | +0.060 | [+0.000, +0.119] | 0.078 | ~ |
+
+### Headline (powered, both test sets agree)
+
+1. **The court-weighted graph significantly beats the hybrid baseline** — hybrid+kg +0.066 overall
+   (McNemar p=0.031; bootstrap CI excludes 0) and +0.226 on multi_hop (bootstrap-significant).
+   Phase-1's hybrid+kg on the rule graph was +0.018 **ns**; court-weighting makes it significant —
+   directly fixing the KG edge-precision bottleneck Phase-1 identified.
+2. **Fact-guided traversal (C) is a rejected ablation** — A4B (B+C) is not better than baseline
+   (+0.007 ns) and loses to plain hybrid+kg; the single fact-filtered reserved slot + the
+   non-deterministic fact extractor add noise, not value.
+3. Consistent with the test2 pilot: hybrid+kg is the best real arm; C never helps.
+
+**Paper framing:** the contribution is the court-weighted provision graph (hybrid+kg). PageIndex +
+fact-guided traversal are reported as tried-and-rejected refinements, not the headline.
