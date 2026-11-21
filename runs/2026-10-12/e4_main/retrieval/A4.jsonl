@@ -10,7 +10,7 @@
 {"id": "penal-0015", "ranked": ["288", "81", "82", "80", "59"], "gold": ["289"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3515, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0016", "ranked": ["355", "93", "71"], "gold": ["186"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3793, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0017", "ranked": ["102"], "gold": ["396"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 4045, "navigator": "DeepInfraNodeSelector"}}
-{"id": "penal-0018", "ranked": ["291", "300", "59", "311", "60"], "gold": ["239"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 4013, "navigator": "DeepInfraNodeSelector"}}
+{"id": "penal-0018", "ranked": ["291", "300", "59", "311", "60"], "gold": ["239"], "supporting": ["226"], "meta": {"llm_calls": 4, "tokens": 4013, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0019", "ranked": ["281", "276", "285", "285/2", "278"], "gold": ["281"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 4080, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0020", "ranked": ["1"], "gold": ["149"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3744, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0021", "ranked": ["135/2", "7", "135/3", "90"], "gold": ["135/2"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 2665, "navigator": "DeepInfraNodeSelector"}}
@@ -26,7 +26,7 @@
 {"id": "penal-0031", "ranked": ["191", "93"], "gold": ["191"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 5321, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0032", "ranked": [], "gold": ["393"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 3191, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0033", "ranked": ["230", "238", "239", "93", "8"], "gold": ["230"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 4110, "navigator": "DeepInfraNodeSelector"}}
-{"id": "penal-0034", "ranked": ["277/2", "276", "277", "285", "285/2"], "gold": ["280"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 5586, "navigator": "DeepInfraNodeSelector"}}
+{"id": "penal-0034", "ranked": ["277/2", "276", "277", "285", "285/2"], "gold": ["277/2"], "supporting": ["277/3"], "meta": {"llm_calls": 4, "tokens": 5586, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0035", "ranked": ["137", "86", "93", "91", "90"], "gold": ["162"], "supporting": [], "meta": {"llm_calls": 7, "tokens": 9885, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0036", "ranked": ["86", "83", "80", "84", "59"], "gold": ["135/3"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 5639, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0037", "ranked": ["252", "250", "251", "255", "253"], "gold": ["269/13"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 4279, "navigator": "DeepInfraNodeSelector"}}
@@ -36,7 +36,7 @@
 {"id": "penal-0041", "ranked": [], "gold": ["366/4"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 5593, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0042", "ranked": ["273", "275", "274", "272", "93"], "gold": ["275"], "supporting": [], "meta": {"llm_calls": 6, "tokens": 7022, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0043", "ranked": ["328", "326", "327", "90", "59"], "gold": ["328"], "supporting": [], "meta": {"llm_calls": 5, "tokens": 4700, "navigator": "DeepInfraNodeSelector"}}
-{"id": "penal-0044", "ranked": ["135/2", "135/1", "7", "90", "135/3"], "gold": ["128"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 2689, "navigator": "DeepInfraNodeSelector"}}
+{"id": "penal-0044", "ranked": ["135/2", "135/1", "7", "90", "135/3"], "gold": ["135/2"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 2689, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0045", "ranked": ["292", "41"], "gold": ["292"], "supporting": [], "meta": {"llm_calls": 5, "tokens": 5798, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0046", "ranked": ["137", "95", "93", "90", "86"], "gold": ["183"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3705, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0047", "ranked": ["376", "90", "91"], "gold": ["376"], "supporting": [], "meta": {"llm_calls": 5, "tokens": 10547, "navigator": "DeepInfraNodeSelector"}}
@@ -45,7 +45,7 @@
 {"id": "penal-0050", "ranked": ["148", "149", "157", "288", "84"], "gold": ["143"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 2692, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0051", "ranked": ["135/1", "7", "135/3"], "gold": ["135/1"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 2674, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0052", "ranked": ["62", "86", "342", "161", "59"], "gold": ["269/4"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 4239, "navigator": "DeepInfraNodeSelector"}}
-{"id": "penal-0053", "ranked": ["361", "358", "366", "93", "96"], "gold": ["361"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 4122, "navigator": "DeepInfraNodeSelector"}}
+{"id": "penal-0053", "ranked": ["361", "358", "366", "93", "96"], "gold": ["361", "366"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 4122, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0054", "ranked": ["211", "93", "41"], "gold": ["211"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 3355, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0055", "ranked": [], "gold": ["366/2"], "supporting": [], "meta": {"llm_calls": 1, "tokens": 462, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0056", "ranked": ["93", "271"], "gold": ["272"], "supporting": [], "meta": {"llm_calls": 6, "tokens": 7352, "navigator": "DeepInfraNodeSelector"}}
@@ -133,14 +133,14 @@
 {"id": "penal-0138", "ranked": ["330", "328", "329", "59", "90"], "gold": ["329"], "supporting": [], "meta": {"llm_calls": 5, "tokens": 5104, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0139", "ranked": ["189", "193", "93"], "gold": ["214"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 5449, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0140", "ranked": ["84", "82", "288", "59", "67"], "gold": ["88"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3795, "navigator": "DeepInfraNodeSelector"}}
-{"id": "penal-0141", "ranked": ["175", "176", "181", "59", "93"], "gold": ["176"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 5863, "navigator": "DeepInfraNodeSelector"}}
+{"id": "penal-0141", "ranked": ["175", "176", "181", "59", "93"], "gold": ["180"], "supporting": ["183"], "meta": {"llm_calls": 4, "tokens": 5863, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0142", "ranked": ["277", "276", "285/1", "285", "75"], "gold": ["277"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 4152, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0143", "ranked": ["1"], "gold": ["271"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3996, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0144", "ranked": ["102", "86", "104", "370", "103"], "gold": ["106"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 7026, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0145", "ranked": ["299", "83", "41", "63", "93"], "gold": ["299"], "supporting": [], "meta": {"llm_calls": 6, "tokens": 8454, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0146", "ranked": [], "gold": ["331"], "supporting": [], "meta": {"llm_calls": 3, "tokens": 2945, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0147", "ranked": ["78", "76", "81", "288", "93"], "gold": ["52"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3555, "navigator": "DeepInfraNodeSelector"}}
-{"id": "penal-0148", "ranked": ["192", "193", "189", "184", "93"], "gold": ["193"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 5425, "navigator": "DeepInfraNodeSelector"}}
+{"id": "penal-0148", "ranked": ["192", "193", "189", "184", "93"], "gold": ["191"], "supporting": ["193"], "meta": {"llm_calls": 4, "tokens": 5425, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0149", "ranked": ["301", "302", "304"], "gold": ["304"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3737, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0150", "ranked": ["59", "62", "291", "288", "295"], "gold": ["330"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3915, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0151", "ranked": ["334", "71", "335", "59", "8"], "gold": ["71"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 4180, "navigator": "DeepInfraNodeSelector"}}
@@ -148,7 +148,7 @@
 {"id": "penal-0153", "ranked": ["301", "305", "302", "93", "304"], "gold": ["305"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3536, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0154", "ranked": ["53"], "gold": ["53"], "supporting": [], "meta": {"llm_calls": 5, "tokens": 4938, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0155", "ranked": ["73", "301"], "gold": ["73"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3684, "navigator": "DeepInfraNodeSelector"}}
-{"id": "penal-0156", "ranked": ["82", "81", "80", "60", "288"], "gold": ["82"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3971, "navigator": "DeepInfraNodeSelector"}}
+{"id": "penal-0156", "ranked": ["82", "81", "80", "60", "288"], "gold": ["82"], "supporting": ["80"], "meta": {"llm_calls": 4, "tokens": 3971, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0157", "ranked": ["81", "82", "80", "288", "59"], "gold": ["81"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3815, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0158", "ranked": ["70", "310", "293"], "gold": ["70"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3992, "navigator": "DeepInfraNodeSelector"}}
 {"id": "penal-0159", "ranked": ["3"], "gold": ["2"], "supporting": [], "meta": {"llm_calls": 4, "tokens": 3678, "navigator": "DeepInfraNodeSelector"}}

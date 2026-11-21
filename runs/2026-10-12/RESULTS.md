@@ -206,19 +206,28 @@ one rejected component. Phase-1's hybrid+pi+kg architecture stands.
 ## E4e — COMPLETE 10-arm table, main test-175 (3 rounds; Gemma judge)
 
 overall = mean±SD; multi_hop = majority-correct (n=151, multi_hop=31).
+Overall recomputed 2026-11-21 after the expert-review gold corrections (see note below).
 
 | arm | overall | multi_hop |
 |-----|--------:|----------:|
 | closed *(floor)* | 0.002±0.003 | 0.000 |
-| keyword/BM25 | 0.565±0.006 | 0.355 |
-| dense | 0.720±0.006 | 0.355 |
-| pi (PageIndex) | 0.411±0.016 | 0.387 |
-| hybrid *(baseline)* | 0.786±0.003 | 0.419 |
-| hybrid+pi | 0.773±0.006 | 0.484 |
-| **hybrid+kg** | **0.819±0.014** | **0.645** |
-| pi+kg | 0.459±0.014 | 0.516 |
-| hybrid+pi+kg *(fact-guided)* | 0.795±0.005 | 0.516 |
+| keyword/BM25 | 0.561±0.003 | 0.355 |
+| dense | 0.715±0.005 | 0.355 |
+| pi (PageIndex) | 0.415±0.019 | 0.387 |
+| hybrid *(baseline)* | 0.784±0.006 | 0.419 |
+| hybrid+pi | 0.766±0.003 | 0.484 |
+| **hybrid+kg** | **0.815±0.016** | **0.645** |
+| pi+kg | 0.461±0.016 | 0.516 |
+| hybrid+pi+kg *(fact-guided)* | 0.792±0.008 | 0.516 |
 | ORACLE *(ceiling)* | 0.932±0.014 | 0.935 |
+
+> **Gold-correction note (2026-11-21).** After the lawyer's ฉบับที่-2 review, 11 eval items were
+> corrected and the affected verdicts re-judged (Gemma, corrected gold context for ORACLE). 6 of
+> the 9 reference-changed items fall in test-175, none of them multi_hop. Overall correctness shifts
+> by ≤0.007 per arm (within the across-round SD); **multi_hop, the arm ordering, and all E4e
+> conclusions are unchanged** (hybrid+kg remains the best real arm). Pre-correction overall: keyword
+> 0.565, dense 0.720, pi 0.411, hybrid 0.786, hybrid+pi 0.773, hybrid+kg 0.819, pi+kg 0.459,
+> fact-guided 0.795, ORACLE 0.932.
 
 ### Court-weighting vs rule graph — same judge, apples-to-apples (closes the Phase-1 question)
 
@@ -226,8 +235,12 @@ hybrid+kg under the NEW weighted graph vs the OLD rule graph (both Gemma judge, 
 
 | scope | new | old | Δ | 95% CI |
 |-------|----:|----:|--:|:------:|
-| overall | 0.841 | 0.795 | +0.046 | [+0.000, +0.093] |
+| overall | 0.834 | 0.788 | +0.046 | [+0.000, +0.093] |
 | **multi_hop** | **0.645** | **0.419** | **+0.226** | **[+0.065, +0.419] (excludes 0)** |
+
+*(new/old overall recomputed 2026-11-21 after the gold corrections: both arms drop 0.007 (0.841→0.834,
+0.795→0.788), so Δ is unchanged; multi_hop is untouched — no corrected item is multi_hop. The
+court-weighting conclusion is unaffected.)*
 
 This is the clean proof that the improvement is the **court-weighted graph**, not the judge change
 (DeepSeek→Gemma): on the same benchmark and judge, weighting lifts hybrid+kg's multi-hop from
