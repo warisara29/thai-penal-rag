@@ -8,6 +8,6 @@
   },
   "_backend_hints": {
     "generator": "the pinned Thai open model, temperature 0 — implement retrieval.backends.Generator, e.g. 'mypkg.thaigen:TyphoonGenerator'",
-    "judge": "MUST differ from the generator — 'generation.judge:AnthropicJudge' works out of the box (pip install anthropic + creds)"
+    "judge": "MUST differ from the generator — 'backends_deepinfra:DeepInfraJudge' (Gemma-3-27B) works out of the box (export DEEPINFRA_API_KEY)"
   }
 }

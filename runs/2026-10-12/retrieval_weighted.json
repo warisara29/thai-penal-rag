@@ -1,0 +1,23 @@
+{
+  "_doc": "Runtime config for retrieval/run_eval.py. Fill backend classes to enable model arms.",
+  "sections_path": "data/sections.jsonl",
+  "tree_path": "data/penal_tree.json",
+  "cites_edges_path": "data/kg_edges.jsonl",
+  "applies_to_edges_path": "data/applies_to_edges.jsonl",
+  "verified_applies_to_only": false,
+  "tokenizer": "char_ngram",
+  "k": 5,
+  "k_recall": 5,
+  "k_mrr": 10,
+  "backends": {
+    "embedder": "backends_deepinfra:DeepInfraEmbedder",
+    "reranker": "backends_deepinfra:DeepInfraReranker",
+    "navigator": "backends_deepinfra:DeepInfraNavigator",
+    "generator": null,
+    "fact_extractor": "backends_deepinfra:DeepInfraFactExtractor"
+  },
+  "_note": "Phase-2 E config: court-weighted graph + fact-guided PIKG-RAG (A4B). kg_tau tuned on dev.",
+  "weighted_applies_to_path": "data/caselaw/applies_to_weighted.jsonl",
+  "kg_tau": 0.0,
+  "fact_guided": true
+}

@@ -37,8 +37,8 @@ python -m generation.audit_sample --agreement     # κ / ρ once filled
 ## Wire the two backends (`generation/config.json`)
 - **`generator`** — the pinned Thai open model (Typhoon/SeaLLM/OpenThaiGPT), temp 0.
   Implement `retrieval.backends.Generator` and set `backends.generator`.
-- **`judge`** — MUST differ from the generator. `generation.judge:AnthropicJudge`
-  (Claude Opus 4.8) works out of the box after `pip install anthropic` + creds.
+- **`judge`** — MUST differ from the generator. `backends_deepinfra:DeepInfraJudge`
+  (Gemma-3-27B) works out of the box after `export DEEPINFRA_API_KEY=…`.
 
 Cost axis (RQ4): `run_generation` records `meta` per answer — decompose latency /
 LLM-calls / tokens there once the generator reports them.

@@ -7,8 +7,8 @@ Design — gold is fixed by CONSTRUCTION, not by the model:
   hand its text to the drafter. The drafter only writes the natural-language
   question, the reference answer, and atomic answer_claims grounded in that
   text. gold_sections / supporting_sections are set by us, so retrieval labels
-  can never be a model hallucination. The drafter (Claude Opus 4.8) is NOT the
-  generator-under-test and NOT the judge — no eval-loop confound.
+  can never be a model hallucination. The drafter (DeepSeek-V4-Pro via DeepInfra)
+  is NOT the generator-under-test and NOT the judge — no eval-loop confound.
 
 Six question types (schema.json enum): lookup, penalty, multi_hop, definition,
 exception, unanswerable. Per-type targets live in generation_config.json.
@@ -20,7 +20,7 @@ Usage:
   # 1. See the plan + one sample prompt per type. No API key needed.
   python eval/generate_eval.py --dry-run
 
-  # 2. Generate for real (needs ANTHROPIC_API_KEY or `ant auth login`).
+  # 2. Generate for real (needs DEEPINFRA_API_KEY).
   python eval/generate_eval.py --out eval/eval_set.generated.jsonl --workers 4
 
   # 3. Then gate the output:
@@ -245,26 +245,13 @@ def draft_one(draft_fn, model_label, task):
 
 
 def make_drafter(cfg):
-    """Return (draft_fn, model_label). Provider from cfg['drafter_provider']."""
-    provider = cfg.get("drafter_provider", "anthropic")
-    if provider == "deepinfra":
-        import pathlib
-        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-        import backends_deepinfra as B
-        hint = ('\n\nตอบเป็น JSON เท่านั้น รูปแบบ: {"question": "...", "reference_answer": "...", '
-                '"answer_claims": ["..."], "difficulty": "easy|medium|hard"}')
-        return (lambda system, user: B.draft_json(system, user + hint)), B.DRAFT_MODEL
-    import anthropic
-    client, model = anthropic.Anthropic(), cfg["drafter_model"]
-
-    def draft_fn(system, user):
-        resp = client.messages.create(
-            model=model, max_tokens=2000, thinking={"type": "adaptive"},
-            output_config={"effort": "medium",
-                           "format": {"type": "json_schema", "schema": DRAFT_SCHEMA}},
-            system=system, messages=[{"role": "user", "content": user}])
-        return json.loads(next(b.text for b in resp.content if b.type == "text"))
-    return draft_fn, model
+    """Return (draft_fn, model_label). Drafter is DeepSeek-V4-Pro via DeepInfra."""
+    import pathlib
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+    import backends_deepinfra as B
+    hint = ('\n\nตอบเป็น JSON เท่านั้น รูปแบบ: {"question": "...", "reference_answer": "...", '
+            '"answer_claims": ["..."], "difficulty": "easy|medium|hard"}')
+    return (lambda system, user: B.draft_json(system, user + hint)), B.DRAFT_MODEL
 
 
 def main():

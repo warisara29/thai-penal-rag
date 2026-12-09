@@ -7,7 +7,7 @@ Wire in the config files (module:Class):
                          backends.reranker  = "backends_deepinfra:DeepInfraReranker"
                          backends.navigator = "backends_deepinfra:DeepInfraNavigator"
   generation/config.json backends.generator = "backends_deepinfra:DeepInfraGenerator"
-                         backends.judge      = "generation.judge:AnthropicJudge"   # != generator
+                         backends.judge      = "backends_deepinfra:DeepInfraJudge"   # != generator
 
 Env: export DEEPINFRA_API_KEY=…   (pip install openai requests)
 
@@ -15,9 +15,11 @@ Models (override via env):
   DEEPINFRA_GEN_MODEL     Qwen/Qwen3.6-35B-A3B   (generator + PageIndex navigator; §4c same model)
   DEEPINFRA_EMBED_MODEL   BAAI/bge-m3
   DEEPINFRA_RERANK_MODEL  Qwen/Qwen3-Reranker-4B
+  DEEPINFRA_JUDGE_MODEL   google/gemma-3-27b-it  (judge; different vendor from the generator)
+  DEEPINFRA_DRAFT_MODEL   deepseek-ai/DeepSeek-V4-Pro  (eval-set drafter)
 
 Note: same model drives generation AND PageIndex navigation (design §4c, no confound),
-and it is DIFFERENT from the judge (AnthropicJudge) — no self-preference bias.
+and it is DIFFERENT from the judge (Gemma-3-27B) — no self-preference bias.
 Determinism: temperature 0. Qwen3 'thinking' blocks (<think>…</think>) are stripped.
 """
 
@@ -191,6 +193,32 @@ def draft_json(system: str, user: str, max_tokens: int = 2000) -> dict:
     """Structured draft for eval/generate_eval.py when using the DeepInfra drafter."""
     return _chat_json([{"role": "system", "content": system},
                        {"role": "user", "content": user}], max_tokens, DRAFT_MODEL)[0]
+
+
+class DeepInfraFactExtractor:
+    """Task C: ONE Qwen call maps a question's facts to the general-part chapters F(q)
+    (ภาค 1 ลักษณะ 1, หมวด 4–8). Same model as the generator/navigator (design §4c, no confound).
+    Returns (categories, meta) where meta logs llm_calls/tokens/latency per query."""
+
+    def extract(self, question: str):
+        import time
+        from caselaw.facts import FACT_SYSTEM, build_fact_user_prompt, parse_fact_categories
+        t0 = time.time()
+        # Use _chat (not _chat_json): Qwen is a reasoning model and _chat disables thinking
+        # (enable_thinking=False + /no_think + strip), whereas response_format=json_object left
+        # the content empty here. We parse the JSON object out of the plain-text reply.
+        try:
+            text, tokens = _chat(
+                [{"role": "system", "content": FACT_SYSTEM},
+                 {"role": "user", "content": build_fact_user_prompt(question) + "\n\nตอบ JSON เท่านั้น"}],
+                400)
+            m = re.search(r"\{.*\}", text, re.DOTALL)
+            cats = parse_fact_categories(json.loads(m.group()) if m else {})
+            return cats, {"fact_llm_calls": 1, "fact_tokens": tokens,
+                          "fact_latency": round(time.time() - t0, 3), "fact_categories": cats}
+        except Exception as e:
+            return [], {"fact_llm_calls": 1, "fact_tokens": 0,
+                        "fact_latency": round(time.time() - t0, 3), "fact_error": str(e)[:80]}
 
 
 class DeepInfraReranker:
